@@ -79,8 +79,9 @@ input event after launching, which once logged a quick bite into the sample data
 
 ## Wear OS
 
-Taken on **27 October 2026** for the watch app's first release (1.0.0,
-`versionCode` 1000001), on a Wear OS 6 emulator (large round, 454 × 454) with
+Retaken on **29 November 2026** for 1.0.5 (`versionCode` 1000006), with the
+narrower, round-edge lists of 1.0.4 and 1.0.5; first taken on 27 October 2026
+for 1.0.0. On a Wear OS 6 emulator (large round, 454 × 454) with
 the optimised `profile` build, paired with Bitey on an emulated phone. Play's
 Wear OS rules: square, at least 384 × 384, only the app's own screen, and no
 watch frame, round mask or transparency, so these are the emulator's square
@@ -96,10 +97,12 @@ captures with the corners left black. Seven of Play's eight.
 | `wear-06-repeat.png` | Meals to log again |
 | `wear-07-complications.png` | *Calories today* (ring) and *Macros today* (protein) on a watch face |
 
-The data is the phone screenshots' synthetic diary (`seed.js`); the day's
-three meals (yogurt, a wrap and an apple, 960 kcal) were logged from the
-watch through its own Repeat list. The burn estimate (~1823 kcal) comes from
-that made-up profile.
+The data is the phone screenshots' synthetic diary (`seed.js`, run without
+the current day's meals); the day's three meals (oatmeal with a banana, a
+chicken salad wrap and an apple, 861 kcal) were logged from the watch through
+its own Repeat list. The burn estimate (~1817 kcal) comes from that made-up
+profile. The emulator's captures carry an alpha channel, which Play rejects,
+so they are flattened onto black (RGB) before they are committed.
 
 How: `adb shell am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE
 --es operation add-tile --ecn component <package>/<tile service>` puts a tile
