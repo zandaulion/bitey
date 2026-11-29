@@ -19,9 +19,10 @@ import java.util.concurrent.TimeUnit
  * name, email or diary attached -- and sends the resulting ID token. The
  * server counts free readings against that identity (functions/quota.js).
  *
- * Anonymous accounts unused for 30 days are deleted by Firebase (auto
- * clean-up). An install whose account went that way simply signs in again
- * and carries on; the free allowance is per day, so nothing is lost.
+ * Firebase's automatic clean-up can delete an anonymous account once it is
+ * more than 30 days old -- by age, however recently it was used. An install
+ * whose account went that way simply signs in again and carries on; the free
+ * allowance is per day, so nothing is lost.
  *
  * It also remembers the allowance the server last reported, so the app can
  * send someone who has used today's readings to the plans instead of letting

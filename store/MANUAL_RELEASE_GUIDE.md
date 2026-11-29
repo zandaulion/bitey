@@ -335,8 +335,12 @@ The free tier signs each install in to Firebase Authentication anonymously
 (`FreeTier.kt`) and sends the ID token with each reading and with the
 allowance check the app makes when it opens. The function keeps a one-way hash
 of the user ID with the day's counts for seven days (`functions/quota.js`);
-Firebase keeps the anonymous account until it has gone unused for 30 days (auto
-clean-up). One row changes:
+Firebase keeps the anonymous account until its automatic clean-up deletes it,
+which the docs say "might" happen "any time after 30 days post-creation" -- by
+age, not inactivity, and with no upper bound. (The docs also say clean-up needs
+Identity Platform; the console enabled it on plain Firebase Authentication,
+and whether it takes effect there is unconfirmed: the test sign-ins of
+22 November should be gone after about 22 December.) One row changes:
 
 | Data type | Collected | Shared | Ephemeral | Required | Purposes |
 | --- | --- | --- | --- | --- | --- |
@@ -353,9 +357,12 @@ clean-up). One row changes:
   account, so Play's account-deletion requirement does not apply to it.
   *Judgment call:* if review disagrees, the answer is "account deletion" via
   the privacy contact plus Firebase's 30-day clean-up; no code change.
-- **Deletion requests: still Yes.** The developer-held data is now the hashed
-  daily counters (paid and free, seven days) and the anonymous account in
-  Firebase (30 days unused).
+- **Deletion requests: Yes** (chosen 29 November 2026). "No, but deleted
+  within 90 days" no longer holds: Firebase's clean-up has no upper bound. The
+  route today is the privacy contact. Pinned: "Withdraw AI consent" deleting
+  the anonymous account through the function (needs the Firebase
+  Authentication Admin role for `bitey-play`), which would make it an in-app
+  route too.
 - **Not declared:** the per-reading request ID (a random code per reading that
   identifies neither a person nor a device), the queue of readings kept on the
   phone, and notifications (shown by the device; nothing sent).

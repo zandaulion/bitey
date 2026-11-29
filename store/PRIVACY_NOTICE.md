@@ -1,6 +1,6 @@
 # Bitey — Private Food Log: Privacy Policy
 
-**Last updated:** 23 November 2026
+**Last updated:** 29 November 2026
 **Developer:** Zandaulion
 **Privacy contact:** **zandaulion@gmail.com**
 
@@ -166,9 +166,11 @@ and keeps it with its creation and last sign-in times; Bitey's server uses it
 only to count your free readings. Once you have used a free reading, Bitey also
 asks the server how many are left each time you open it, so the counter on its
 buttons is right; that request carries no photograph or description and counts
-nothing. Firebase deletes an anonymous account that
-has not been used for 30 days. Uninstalling Bitey or clearing its storage
-leaves the old account unused, and Bitey signs in afresh the next time.
+nothing. Bitey has Firebase's automatic clean-up turned on, which can delete
+an anonymous account once it is more than 30 days old; Bitey then signs in
+afresh the next time it needs to. Uninstalling Bitey or clearing its storage
+stops Bitey using the old account, and it signs in afresh the next time. To
+have your data deleted sooner, contact us at the address above.
 
 **Google Play Billing.** Bitey AI is bought and managed through Google Play.
 Bitey connects to Google Play's billing service only after you first use a
@@ -264,7 +266,8 @@ Cached barcode foods are removed with Bitey’s app storage.
 
 For Bitey AI, the daily reading counters described above are deleted
 automatically seven days after their day ends, the server’s request logs
-after 30 days, and an unused anonymous sign-in after 30 days. Your subscription itself is held
+after 30 days. The anonymous sign-in is kept by Firebase until its automatic
+clean-up deletes it, which can happen once it is more than 30 days old. Your subscription itself is held
 by Google Play; cancel it in Google Play’s subscription settings.
 
 ## Security
