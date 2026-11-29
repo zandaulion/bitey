@@ -68,6 +68,13 @@ notes are in `RELEASE_NOTES_1.1.11.md`, with the paste-ready tagged form in
 1000006); notes for its Wear OS track are in `release-notes-wear-1.0.5.xml`
 (the 1.1.9 text, plus repeated meals keeping their photo).
 
+- 1.1.11 file SHA-256: `43313402100A68C2E2E630CFA2CBFD83CEB5C32E3895C3800735BDD2FDA2DAEE`
+  (built 29 November 2026, 14:17, on the Lenovo from 2d79ed1; signed with the
+  Play upload key). Its R8 mapping travels inside the bundle. R8 kept the tile
+  service, widget, watch request service, reading worker and notification
+  receiver class names, and every bridge method the page calls, `readings`
+  and `freeAllowance` included.
+
 Before it, **1.1.10** (`versionCode` 27) was built but never uploaded, phone only: "Install on
 your watch", in a new Settings section ("Bitey on your watch") and on the
 welcome's shortcuts card, for a paired Wear OS watch without Bitey; it opens
