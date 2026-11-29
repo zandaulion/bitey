@@ -52,7 +52,23 @@ Watch 1.0.3 (`versionCode` 1000004, rejected): splash icon at 48 dp on black,
 morphing lists, fragment 1.9.1 pinned. File SHA-256
 `93129B6946E69F8E2C055A7C4244D8740C147947ACC0FA0B3006FA23C7FF290A`.
 
-The next upload is **1.1.10** (`versionCode` 27), phone only: "Install on
+The next upload is **1.1.11** (`versionCode` 28), phone only, and the first
+since 1.1.9: it carries 1.1.10, which was built but never uploaded. Bitey AI
+gets a free tier (two readings and one correction a day, counted per
+anonymous Firebase sign-in, with a counter on the Photo and Gallery buttons);
+photo and text readings finish in the background and are saved as not yet
+checked, with a notification and Looks right; "Started before the photo?";
+repeated meals keep their photo, from the watch too; every AI call uses
+Gemini 3.5 Flash-Lite. Before uploading it, deploy the production function
+(`analyse`) from the same commit: an older function refuses the free tier.
+The privacy notice of 29 November 2026 and the Data safety answers in
+`MANUAL_RELEASE_GUIDE.md` ("From the free tier") go with it. Its release
+notes are in `RELEASE_NOTES_1.1.11.md`, with the paste-ready tagged form in
+`release-notes-1.1.11.xml`. The watch stays at 1.0.5 (`versionCode`
+1000006); notes for its Wear OS track are in `release-notes-wear-1.0.5.xml`
+(the 1.1.9 text, plus repeated meals keeping their photo).
+
+Before it, **1.1.10** (`versionCode` 27) was built but never uploaded, phone only: "Install on
 your watch", in a new Settings section ("Bitey on your watch") and on the
 welcome's shortcuts card, for a paired Wear OS watch without Bitey; it opens
 Bitey's Play page on the watch. The watch stays at 1.0.2 (`versionCode`
@@ -350,11 +366,11 @@ carries, pull its APK (`adb shell pm path com.zandaulion.bitey`) and run
 - Android package and namespace: `com.zandaulion.bitey`
 - Launcher label: **Bitey**
 - First release version: **1.0.0** (`versionCode` 1)
-- Current source version: **1.1.10** (`versionCode` 27); watch bundle 1.0.5
+- Current source version: **1.1.11** (`versionCode` 28); watch bundle 1.0.5
   (`versionCode` 1000006), after Play rejected 1.0.2, 1.0.3 and 1.0.4
   (`versionCode` 1000003 to 1000005)
-- Production: **1.1.9** (`versionCode` 26); the watch 1.0.2 is in Wear OS review
-- Next upload artifact: `bitey-private-food-log-1.1.10.aab`
+- Production: **1.1.9** (`versionCode` 26); the watch 1.0.5 is in Wear OS review
+- Next upload artifact: `bitey-private-food-log-1.1.11.aab` (1.1.10 was never uploaded)
 - Last upload artifact: `bitey-private-food-log-1.1.9.aab`, and the watch bundle
 
 The package name is permanent after the first Play upload. It is deliberately

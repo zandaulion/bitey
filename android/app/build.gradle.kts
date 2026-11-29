@@ -130,8 +130,8 @@ android {
         applicationId = "com.zandaulion.bitey"
         minSdk = 26
         targetSdk = 36
-        versionCode = 27
-        versionName = "1.1.10"
+        versionCode = 28
+        versionName = "1.1.11"
         resValue("string", "app_name", "Bitey")
         resValue("string", "analyse_url", PRODUCTION_ANALYSE_URL)
         resValue("string", "beta_tester_token", "")
