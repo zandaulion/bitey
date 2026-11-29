@@ -329,6 +329,40 @@ each photo, so an ambiguous dish is read the way the person eats. One more row:
 - Upload the updated `store/plate-privacy.html` (5 October 2026) before the
   release goes out: it is the page that now describes the switch.
 
+#### From the free tier: anonymous sign-in, background readings
+
+The free tier signs each install in to Firebase Authentication anonymously
+(`FreeTier.kt`) and sends the ID token with each reading and with the
+allowance check the app makes when it opens. The function keeps a one-way hash
+of the user ID with the day's counts for seven days (`functions/quota.js`);
+Firebase keeps the anonymous account until it has gone unused for 30 days (auto
+clean-up). One row changes:
+
+| Data type | Collected | Shared | Ephemeral | Required | Purposes |
+| --- | --- | --- | --- | --- | --- |
+| Device or other IDs | Yes | No | **No** (was Yes) | Optional | **App functionality**; Fraud prevention, security, and compliance |
+
+- *Ephemeral:* App Check's token is still single-use, but the anonymous user ID
+  is stored (hashed on the server, plain in Firebase), so the row as a whole is
+  no longer ephemeral.
+- *Purposes:* counting the free readings is app functionality; the daily limit
+  and the shared pool exist to stop abuse.
+- *Optional:* it is created only when a Bitey AI feature is first used.
+- **Account creation methods: still None.** The anonymous account has no
+  sign-in screen, name or email, and the person never creates or uses it as an
+  account, so Play's account-deletion requirement does not apply to it.
+  *Judgment call:* if review disagrees, the answer is "account deletion" via
+  the privacy contact plus Firebase's 30-day clean-up; no code change.
+- **Deletion requests: still Yes.** The developer-held data is now the hashed
+  daily counters (paid and free, seven days) and the anonymous account in
+  Firebase (30 days unused).
+- **Not declared:** the per-reading request ID (a random code per reading that
+  identifies neither a person nor a device), the queue of readings kept on the
+  phone, and notifications (shown by the device; nothing sent).
+- Check Google's Play data disclosure for **Firebase Authentication** before
+  submitting: if it lists a type not covered here for anonymous sign-in, add
+  it.
+
 #### From 1.1.9: the Wear OS companion
 
 The phone sends a paired watch running Bitey today's calorie and macro totals,
