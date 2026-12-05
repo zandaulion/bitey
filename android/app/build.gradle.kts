@@ -309,7 +309,7 @@ dependencies {
 
     // Bundled scanning works as soon as the app is installed. It does not
     // download a barcode model or send camera frames to a service.
-    val cameraXVersion = "1.6.2"
+    val cameraXVersion = "1.7.0"
     implementation("androidx.camera:camera-camera2:$cameraXVersion")
     implementation("androidx.camera:camera-core:$cameraXVersion")
     implementation("androidx.camera:camera-lifecycle:$cameraXVersion")
@@ -319,7 +319,7 @@ dependencies {
     // bundled scanner sent Google device details, a per-installation
     // identifier and usage metrics every time it ran -- none of it needed to
     // read a barcode, and all of it declarable as analytics.
-    implementation("io.github.zxing-cpp:android:3.1.1")
+    implementation("io.github.zxing-cpp:android:3.2.0")
 
     // The watch companion: today and the quick bites go to the watch over
     // the Data Layer, and what is tapped there comes back as a request. It
