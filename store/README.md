@@ -37,6 +37,14 @@ phone's, `bitey_watch` in the watch's). Notes: `RELEASE_NOTES_1.1.12.md`,
 `release-notes-1.1.12.xml` (phone) and `release-notes-wear-1.0.6.xml` (Wear
 OS track); the production function does not change.
 
+- 1.1.12 file SHA-256:
+  `9A006971AE075F666E39EDF1FD2D76F27DBB5EE823E8D80FBE0B4206C4B8D478`
+- Watch 1.0.6 file SHA-256:
+  `034E255FBED9642F7CEF8D0AC8AFF12D0ED11609094178A861E2CF7232AD27FD`
+- Both built 5 December 2026, 20:42, on the Lenovo from 88882a7; signed with
+  the Play upload key. Each holds its capability (checked in
+  `base/resources.pb`).
+
 Before it, 1.1.11 (`versionCode` 28) and watch 1.0.5 (`versionCode`
 1000006) went live in production in early December 2026, the watch's first
 release.
