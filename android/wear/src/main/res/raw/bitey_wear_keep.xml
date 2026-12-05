@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The resource shrinker cannot see that Google Play services reads
+     android_wear_capabilities, and removed it from the 1.1.11 release
+     builds. A tools:keep on a values file is not honoured; one here is. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@array/android_wear_capabilities" />

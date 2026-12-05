@@ -102,7 +102,10 @@ class MainActivity : ComponentActivity() {
         super.onStart()
         // First launch, or after the watch lost what it had: ask for today.
         if (TodayStore.current(applicationContext) == null) {
-            lifecycleScope.launch { Phone.refresh(applicationContext) }
+            lifecycleScope.launch {
+                TodayListenerService.fetch(applicationContext)
+                Phone.refresh(applicationContext)
+            }
         }
     }
 
