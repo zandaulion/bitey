@@ -23,7 +23,25 @@ Google Play.
 
 ## Upload artifacts
 
-Next on the watch: **1.0.5** (`versionCode` 1000006), replacing 1.0.4 on the
+The next upload is **1.1.12** (`versionCode` 29) with watch **1.0.6**
+(`versionCode` 1000007), both fixing Bitey on the watch. The 1.1.11 and
+1.0.5 bundles shipped without `android_wear_capabilities`: resource
+shrinking removed it, because a `tools:keep` on a values file is not
+honoured. The watch could not find the phone, so logging, undo and the
+first "send me today" failed, and the phone could not see the watch. A keep
+file in `res/raw` (`bitey_wear_keep.xml`, both modules) keeps it. The watch
+also reads the day already in the Data Layer when it opens with nothing
+stored. Before uploading, check each bundle's `base/resources.pb` holds
+`android_wear_capabilities` and its own capability (`bitey_phone` in the
+phone's, `bitey_watch` in the watch's). Notes: `RELEASE_NOTES_1.1.12.md`,
+`release-notes-1.1.12.xml` (phone) and `release-notes-wear-1.0.6.xml` (Wear
+OS track); the production function does not change.
+
+Before it, 1.1.11 (`versionCode` 28) and watch 1.0.5 (`versionCode`
+1000006) went live in production in early December 2026, the watch's first
+release.
+
+Earlier on the watch: **1.0.5** (`versionCode` 1000006), replacing 1.0.4 on the
 Wear OS track. Play rejected 1.0.4 on watch shapes a third time (late
 November 2026). Every reviewer screenshot, all three times, is the home list
 scrolled to its end: the last button rested in the narrow bottom curve, cut,
@@ -52,7 +70,7 @@ Watch 1.0.3 (`versionCode` 1000004, rejected): splash icon at 48 dp on black,
 morphing lists, fragment 1.9.1 pinned. File SHA-256
 `93129B6946E69F8E2C055A7C4244D8740C147947ACC0FA0B3006FA23C7FF290A`.
 
-The next upload is **1.1.11** (`versionCode` 28), phone only, and the first
+Before it, **1.1.11** (`versionCode` 28), phone only, and the first
 since 1.1.9: it carries 1.1.10, which was built but never uploaded. Bitey AI
 gets a free tier (two readings and one correction a day, counted per
 anonymous Firebase sign-in, with a counter on the Photo and Gallery buttons);
@@ -373,11 +391,11 @@ carries, pull its APK (`adb shell pm path com.zandaulion.bitey`) and run
 - Android package and namespace: `com.zandaulion.bitey`
 - Launcher label: **Bitey**
 - First release version: **1.0.0** (`versionCode` 1)
-- Current source version: **1.1.11** (`versionCode` 28); watch bundle 1.0.5
-  (`versionCode` 1000006), after Play rejected 1.0.2, 1.0.3 and 1.0.4
+- Current source version: **1.1.12** (`versionCode` 29); watch bundle 1.0.6
+  (`versionCode` 1000007); Play rejected watch 1.0.2, 1.0.3 and 1.0.4
   (`versionCode` 1000003 to 1000005)
-- Production: **1.1.9** (`versionCode` 26); the watch 1.0.5 is in Wear OS review
-- Next upload artifact: `bitey-private-food-log-1.1.11.aab` (1.1.10 was never uploaded)
+- Production: **1.1.11** (`versionCode` 28) and watch 1.0.5 (`versionCode` 1000006)
+- Next upload artifact: the 1.1.12 and watch 1.0.6 bundles
 - Last upload artifact: `bitey-private-food-log-1.1.9.aab`, and the watch bundle
 
 The package name is permanent after the first Play upload. It is deliberately
